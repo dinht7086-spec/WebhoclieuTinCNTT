@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên Đề Quy Hoạch Động</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Bổ sung một chút để hỗ trợ việc thụt lề nội dung sau tiêu đề */
+        .indent-section {
+            padding-left: 25px; /* Thụt đầu dòng cho toàn bộ nội dung sau tiêu đề */
+            border-left: 1px solid rgba(16, 185, 129, 0.2); /* Đường kẻ mờ bên trái để phân cấp */
+            margin-top: 15px;
+        }
+        .step-title {
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-dark">
+    <button onclick="history.back()" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Quay lại
+    </button>
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 60px;">
+            <h1 class="gradient-text" style="font-size: 3.5rem;">QUY HOẠCH ĐỘNG</h1>
+            <p style="color: var(--primary-color); font-family: var(--font-code); letter-spacing: 3px;">
+                DYNAMIC PROGRAMMING & OPTIMIZATION
+            </p>
+        </header>
+
+        <section class="card">
+            <h2 class="section-title">I. Bản Chất Và Định Nghĩa</h2>
+            <div class="indent-section">
+                <p>Quy hoạch động (QHĐ) là một phương pháp tối ưu hóa đệ quy. Thay vì giải quyết lặp đi lặp lại các bài toán con giống nhau, QHĐ lưu trữ kết quả của chúng để tái sử dụng.</p>
+                <p>Sự khác biệt cốt lõi nằm ở chỗ: Trong khi <strong>Chia để trị</strong> chia bài toán thành các phần độc lập, thì <strong>QHĐ</strong> áp dụng cho các bài toán có các bài toán con gối lên nhau (overlapping subproblems).</p>
+                
+                
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">II. Hai Đặc Điểm Quyết Định</h2>
+            <div class="indent-section">
+                <ul>
+                    <li><strong style="color: var(--primary-color);">Cấu trúc con tối ưu:</strong> Lời giải tối ưu của bài toán có thể được tìm thấy bằng cách kết hợp lời giải tối ưu của các bài toán con.</li>
+                    <li><strong style="color: var(--primary-color);">Bài toán con trùng lặp:</strong> Quá trình tính toán yêu cầu giải quyết cùng một bài toán con nhiều lần trong cây đệ quy.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">III. Chiến Lược Tiếp Cận</h2>
+            <div class="indent-section">
+                <p>Có hai cách chính để triển khai một thuật toán Quy hoạch động tùy thuộc vào cấu trúc bài toán:</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Đặc điểm</th>
+                                <th>Top-Down (Ghi nhớ)</th>
+                                <th>Bottom-Up (Lập bảng)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cơ chế</td>
+                                <td>Đệ quy + Memoization</td>
+                                <td>Vòng lặp + Tabulation</td>
+                            </tr>
+                            <tr>
+                                <td>Ưu điểm</td>
+                                <td>Dễ cài đặt, chỉ tính trạng thái cần</td>
+                                <td>Nhanh, không tốn stack đệ quy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">IV. Quy Trình 5 Bước Thiết Kế</h2>
+            <div class="indent-section">
+                <span class="step-title">Bước 1: Định nghĩa trạng thái</span>
+                <p>Xác định <code>dp[i]</code> đại diện cho giá trị tối ưu nào tại bước thứ <code>i</code>.</p>
+                
+                <span class="step-title">Bước 2: Tìm công thức truy hồi</span>
+                <p>Xây dựng mối quan hệ giữa <code>dp[i]</code> và các kết quả đã tính trước đó (ví dụ: <code>dp[i-1], dp[i-2]</code>).</p>
+                
+                <span class="step-title">Bước 3: Xác định điều kiện biên</span>
+                <p>Thiết lập giá trị cho các trường hợp cơ sở nhỏ nhất (Base cases).</p>
+                
+                <span class="step-title">Bước 4: Xác định thứ tự tính toán</span>
+                <p>Đảm bảo các bài toán con luôn được giải trước bài toán lớn.</p>
+                
+                <span class="step-title">Bước 5: Tối ưu không gian (nếu có)</span>
+                <p>Sử dụng mảng 1 chiều thay cho 2 chiều nếu chỉ cần các trạng thái liền kề.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">V. Bài Toán Dãy Con Tăng Dài Nhất (LIS)</h2>
+            <div class="indent-section">
+                <p><strong>Yêu cầu:</strong> Tìm dãy con có độ dài lớn nhất mà các phần tử đứng sau luôn lớn hơn phần tử đứng trước.</p>
+                
+                <h3 style="color: var(--primary-color);">1. Giải thuật chi tiết</h3>
+                <p>Sử dụng mảng <code>dp[i]</code> lưu độ dài LIS kết thúc tại <code>i</code>. Công thức chuyển trạng thái:</p>
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; font-family: var(--font-code); color: var(--primary-light); margin-bottom: 20px;">
+                    dp[i] = max(dp[j]) + 1 (với j < i và a[j] < a[i])
+                </div>
+
+                
+
+                <h3 style="color: var(--primary-color);">2. Mã nguồn triển khai C++</h3>
+                <div class="code-box">
+                    <div class="code-header">
+                        <span>LIS_Implementation.cpp</span>
+                        <span style="color: #10b981;">● C++ Standard</span>
+                    </div>
+                    <div class="code-content">
+                        <pre><code><span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;iostream&gt;</span>
+<span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;vector&gt;</span>
+<span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;algorithm&gt;</span>
+
+<span style="color: #ff7b72;">using namespace</span> std;
+
+<span style="color: #8b949e;">// Hàm tính độ dài dãy con tăng dài nhất</span>
+<span style="color: #ff7b72;">int</span> <span style="color: #d2a8ff;">lengthOfLIS</span>(vector&lt;<span style="color: #ff7b72;">int</span>&gt;&amp; nums) {
+    <span style="color: #ff7b72;">int</span> n = nums.<span style="color: #d2a8ff;">size</span>();
+    <span style="color: #ff7b72;">if</span> (n == <span style="color: #79c0ff;">0</span>) <span style="color: #ff7b72;">return</span> <span style="color: #79c0ff;">0</span>;
+
+    <span style="color: #8b949e;">// dp[i] là độ dài LIS kết thúc tại i</span>
+    vector&lt;<span style="color: #ff7b72;">int</span>&gt; <span style="color: #ffa657;">dp</span>(n, <span style="color: #79c0ff;">1</span>);
+    <span style="color: #ff7b72;">int</span> maxLength = <span style="color: #79c0ff;">1</span>;
+
+    <span style="color: #ff7b72;">for</span> (<span style="color: #ff7b72;">int</span> i = <span style="color: #79c0ff;">1</span>; i < n; i++) {
+        <span style="color: #ff7b72;">for</span> (<span style="color: #ff7b72;">int</span> j = <span style="color: #79c0ff;">0</span>; j < i; j++) {
+            <span style="color: #ff7b72;">if</span> (nums[j] < nums[i]) {
+                dp[i] = <span style="color: #d2a8ff;">max</span>(dp[i], dp[j] + <span style="color: #79c0ff;">1</span>);
+            }
+        }
+        maxLength = <span style="color: #d2a8ff;">max</span>(maxLength, dp[i]);
+    }
+    <span style="color: #ff7b72;">return</span> maxLength;
+}
+
+<span style="color: #ff7b72;">int</span> <span style="color: #d2a8ff;">main</span>() {
+    vector&lt;<span style="color: #ff7b72;">int</span>&gt; arr = {<span style="color: #79c0ff;">10, 22, 9, 33, 21, 50, 41, 60, 80</span>};
+    cout &lt;&lt; <span style="color: #a5d6ff;">"Ket qua: "</span> &lt;&lt; <span style="color: #d2a8ff;">lengthOfLIS</span>(arr) &lt;&lt; endl;
+    <span style="color: #ff7b72;">return</span> <span style="color: #79c0ff;">0</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; margin-top: 50px; color: #475569; font-size: 0.9rem;">
+            &copy; 2026 Chuyên Đề Lập Trình Thi Đấu
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên Đề Cấu Trúc Dữ Liệu & Giải Thuật</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tinh chỉnh CSS cục bộ để hiển thị đẹp mắt */
+        .indent-section {
+            padding-left: 35px;
+            border-left: 1px solid rgba(16, 185, 129, 0.2);
+            margin: 20px 0 35px 15px;
+        }
+        .math-concept {
+            font-family: 'Fira Code', monospace;
+            color: #fbbf24; /* Màu vàng cam cho công thức */
+            background: rgba(251, 191, 36, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        .highlight-keyword {
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+        .deep-note {
+            color: #94a3b8;
+            font-style: italic;
+            margin-top: 8px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+        .code-box {
+            margin-top: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark">
+    <button onclick="history.back()" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Quay lại
+    </button>
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 60px;">
+            <a href="index.html" style="color: var(--primary-color); text-decoration: none; float: left; transition: 0.3s;">
+            </a>
+            <h1 class="gradient-text" style="font-size: 3.2rem;">CHUYÊN ĐỀ CẤU TRÚC DỮ LIỆU</h1>
+            <p style="color: var(--primary-color); font-family: var(--font-code); letter-spacing: 2px;">
+                FROM STL TO ADVANCED TREES
+            </p>
+        </header>
+
+        <section class="card">
+            <h2 class="section-title">A. Cấu Trúc Dữ Liệu Cơ Bản (C++ STL)</h2>
+            
+            <div class="indent-section">
+                <h3 style="color: var(--primary-color);">I. Mảng (Array) & Danh Sách Liên Kết (Linked List)</h3>
+                <p>Đây là hai cấu trúc nền tảng. Mảng lưu trữ các phần tử liên tiếp trong bộ nhớ, trong khi danh sách liên kết sử dụng con trỏ để nối các phần tử rải rác.</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tiêu chí</th>
+                                <th>Mảng (Vector)</th>
+                                <th>Danh sách liên kết (List)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Truy cập phần tử</td>
+                                <td><span class="math-concept">O(1)</span></td>
+                                <td><span class="math-concept">O(N)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Chèn/Xóa (giữa)</td>
+                                <td><span class="math-concept">O(N)</span></td>
+                                <td><span class="math-concept">O(1)</span> (nếu biết vị trí)</td>
+                            </tr>
+                            <tr>
+                                <td>Bộ nhớ</td>
+                                <td>Cố định/Liên tục</td>
+                                <td>Động/Rời rạc</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Vector_List_Demo.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;vector&gt;</span>
+<span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;list&gt;</span>
+<span style="color: #ff7b72;">using namespace</span> std;
+
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">example</span>() {
+    <span style="color: #8b949e;">// Vector: Truy cập ngẫu nhiên cực nhanh</span>
+    vector&lt;<span style="color: #ff7b72;">int</span>&gt; v = {<span style="color: #79c0ff;">1</span>, <span style="color: #79c0ff;">2</span>, <span style="color: #79c0ff;">3</span>};
+    v.<span style="color: #d2a8ff;">push_back</span>(<span style="color: #79c0ff;">4</span>); <span style="color: #8b949e;">// Thêm vào cuối O(1)</span>
+    <span style="color: #ff7b72;">int</span> x = v[<span style="color: #79c0ff;">2</span>];   <span style="color: #8b949e;">// Truy cập O(1)</span>
+
+    <span style="color: #8b949e;">// List: Chèn xóa cực nhanh</span>
+    list&lt;<span style="color: #ff7b72;">int</span>&gt; l;
+    l.<span style="color: #d2a8ff;">push_back</span>(<span style="color: #79c0ff;">10</span>);
+    l.<span style="color: #d2a8ff;">push_front</span>(<span style="color: #79c0ff;">5</span>); <span style="color: #8b949e;">// Thêm vào đầu O(1)</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indent-section">
+                <h3 style="color: var(--primary-color);">II. Stack (Ngăn xếp) & Queue (Hàng đợi)</h3>
+                
+                <p><span class="highlight-keyword">1. Stack (LIFO - Last In First Out):</span> Phần tử vào sau cùng sẽ được lấy ra đầu tiên. Ứng dụng: Đệ quy, Khử đệ quy, Duyệt DFS.</p>
+                <p><span class="highlight-keyword">2. Queue (FIFO - First In First Out):</span> Phần tử vào trước sẽ được lấy ra trước. Ứng dụng: Duyệt BFS, Hàng đợi xử lý tiến trình.</p>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Stack_Queue.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;stack&gt;</span>
+<span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;queue&gt;</span>
+
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">demoStackQueue</span>() {
+    <span style="color: #8b949e;">// Stack: Vào sau ra trước</span>
+    stack&lt;<span style="color: #ff7b72;">int</span>&gt; st;
+    st.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">1</span>); st.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">2</span>);
+    <span style="color: #ff7b72;">int</span> top = st.<span style="color: #d2a8ff;">top</span>(); <span style="color: #8b949e;">// top = 2</span>
+    st.<span style="color: #d2a8ff;">pop</span>();           <span style="color: #8b949e;">// Xóa 2</span>
+
+    <span style="color: #8b949e;">// Queue: Vào trước ra trước</span>
+    queue&lt;<span style="color: #ff7b72;">int</span>&gt; q;
+    q.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">10</span>); q.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">20</span>);
+    <span style="color: #ff7b72;">int</span> front = q.<span style="color: #d2a8ff;">front</span>(); <span style="color: #8b949e;">// front = 10</span>
+    q.<span style="color: #d2a8ff;">pop</span>();               <span style="color: #8b949e;">// Xóa 10</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indent-section">
+                <h3 style="color: var(--primary-color);">III. Deque & Priority Queue (Hàng đợi ưu tiên)</h3>
+                <p><span class="highlight-keyword">Deque (Double-ended Queue):</span> Hàng đợi 2 đầu, cho phép thêm/xóa ở cả đầu và cuối với độ phức tạp <span class="math-concept">O(1)</span>.</p>
+                <p><span class="highlight-keyword">Priority Queue (Heap):</span> Luôn duy trì phần tử lớn nhất (hoặc nhỏ nhất) ở đầu. Cấu trúc bên dưới là Binary Heap.</p>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Heap_Structure.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">#include</span> <span style="color: #a5d6ff;">&lt;queue&gt;</span>
+<span style="color: #ff7b72;">using namespace</span> std;
+
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">heapDemo</span>() {
+    <span style="color: #8b949e;">// Max Heap (Mặc định): Phần tử lớn nhất ở top</span>
+    priority_queue&lt;<span style="color: #ff7b72;">int</span>&gt; maxHeap;
+    maxHeap.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">10</span>); maxHeap.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">30</span>);
+    <span style="color: #8b949e;">// maxHeap.top() là 30</span>
+
+    <span style="color: #8b949e;">// Min Heap: Phần tử nhỏ nhất ở top</span>
+    priority_queue&lt;<span style="color: #ff7b72;">int</span>, vector&lt;<span style="color: #ff7b72;">int</span>&gt;, greater&lt;<span style="color: #ff7b72;">int</span>&gt;&gt; minHeap;
+    minHeap.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">10</span>); minHeap.<span style="color: #d2a8ff;">push</span>(<span style="color: #79c0ff;">30</span>);
+    <span style="color: #8b949e;">// minHeap.top() là 10</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">B. Cấu Trúc Dữ Liệu Nâng Cao (Advanced Trees)</h2>
+            <div class="deep-note">
+                Phần này dành cho các bài toán truy vấn đoạn (Range Query) thường gặp trong kỳ thi HSG Quốc Gia và Quốc Tế.
+            </div>
+
+            <div class="indent-section">
+                <h3 style="color: var(--primary-color);">I. Segment Tree (Cây Phân Đoạn)</h3>
+                <p>Segment Tree chia mảng thành các đoạn nhỏ quản lý bởi các nút của cây nhị phân. Cho phép thực hiện truy vấn tổng, max, min trên đoạn <span class="math-concept">[L, R]</span> và cập nhật giá trị trong thời gian <span class="math-concept">O(log N)</span>.</p>
+                
+                <p><strong>Cơ chế:</strong> Nút gốc quản lý đoạn <span class="math-concept">[1, N]</span>. Con trái quản lý <span class="math-concept">[L, Mid]</span>, con phải quản lý <span class="math-concept">[Mid+1, R]</span>.</p>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Segment_Tree_Sum.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">const</span> <span style="color: #ff7b72;">int</span> MAXN = <span style="color: #79c0ff;">100005</span>;
+<span style="color: #ff7b72;">int</span> a[MAXN], t[<span style="color: #79c0ff;">4</span> * MAXN];
+
+<span style="color: #8b949e;">// Xây dựng cây từ mảng a</span>
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">build</span>(<span style="color: #ff7b72;">int</span> id, <span style="color: #ff7b72;">int</span> l, <span style="color: #ff7b72;">int</span> r) {
+    <span style="color: #ff7b72;">if</span> (l == r) {
+        t[id] = a[l];
+        <span style="color: #ff7b72;">return</span>;
+    }
+    <span style="color: #ff7b72;">int</span> mid = (l + r) / <span style="color: #79c0ff;">2</span>;
+    <span style="color: #d2a8ff;">build</span>(<span style="color: #79c0ff;">2</span>*id, l, mid);
+    <span style="color: #d2a8ff;">build</span>(<span style="color: #79c0ff;">2</span>*id+<span style="color: #79c0ff;">1</span>, mid+<span style="color: #79c0ff;">1</span>, r);
+    t[id] = t[<span style="color: #79c0ff;">2</span>*id] + t[<span style="color: #79c0ff;">2</span>*id+<span style="color: #79c0ff;">1</span>]; <span style="color: #8b949e;">// Tổng 2 con</span>
+}
+
+<span style="color: #8b949e;">// Cập nhật giá trị tại vị trí pos thành val</span>
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">update</span>(<span style="color: #ff7b72;">int</span> id, <span style="color: #ff7b72;">int</span> l, <span style="color: #ff7b72;">int</span> r, <span style="color: #ff7b72;">int</span> pos, <span style="color: #ff7b72;">int</span> val) {
+    <span style="color: #ff7b72;">if</span> (pos < l || pos > r) <span style="color: #ff7b72;">return</span>;
+    <span style="color: #ff7b72;">if</span> (l == r) {
+        t[id] = val;
+        <span style="color: #ff7b72;">return</span>;
+    }
+    <span style="color: #ff7b72;">int</span> mid = (l + r) / <span style="color: #79c0ff;">2</span>;
+    <span style="color: #d2a8ff;">update</span>(<span style="color: #79c0ff;">2</span>*id, l, mid, pos, val);
+    <span style="color: #d2a8ff;">update</span>(<span style="color: #79c0ff;">2</span>*id+<span style="color: #79c0ff;">1</span>, mid+<span style="color: #79c0ff;">1</span>, r, pos, val);
+    t[id] = t[<span style="color: #79c0ff;">2</span>*id] + t[<span style="color: #79c0ff;">2</span>*id+<span style="color: #79c0ff;">1</span>];
+}
+
+<span style="color: #8b949e;">// Truy vấn tổng đoạn [u, v]</span>
+<span style="color: #ff7b72;">int</span> <span style="color: #d2a8ff;">get</span>(<span style="color: #ff7b72;">int</span> id, <span style="color: #ff7b72;">int</span> l, <span style="color: #ff7b72;">int</span> r, <span style="color: #ff7b72;">int</span> u, <span style="color: #ff7b72;">int</span> v) {
+    <span style="color: #ff7b72;">if</span> (v < l || u > r) <span style="color: #ff7b72;">return</span> <span style="color: #79c0ff;">0</span>;
+    <span style="color: #ff7b72;">if</span> (u <= l && r <= v) <span style="color: #ff7b72;">return</span> t[id];
+    <span style="color: #ff7b72;">int</span> mid = (l + r) / <span style="color: #79c0ff;">2</span>;
+    <span style="color: #ff7b72;">return</span> <span style="color: #d2a8ff;">get</span>(<span style="color: #79c0ff;">2</span>*id, l, mid, u, v) + <span style="color: #d2a8ff;">get</span>(<span style="color: #79c0ff;">2</span>*id+<span style="color: #79c0ff;">1</span>, mid+<span style="color: #79c0ff;">1</span>, r, u, v);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indent-section">
+                <h3 style="color: var(--primary-color);">II. Binary Indexed Tree (Fenwick Tree)</h3>
+                <p>BIT là cấu trúc dữ liệu nhẹ hơn Segment Tree, dùng để tính tổng tiền tố (prefix sum) cực nhanh. Dựa trên các thao tác bit để quản lý chỉ số.</p>
+                <p>Ưu điểm: Dễ cài đặt, tốn ít bộ nhớ (<span class="math-concept">O(N)</span>). Nhược điểm: Khó cài đặt cho các bài toán phức tạp hơn tổng/max.</p>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Fenwick_Tree.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">int</span> bit[MAXN];
+<span style="color: #ff7b72;">int</span> n;
+
+<span style="color: #8b949e;">// Cập nhật: Cộng thêm val vào vị trí idx</span>
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">update</span>(<span style="color: #ff7b72;">int</span> idx, <span style="color: #ff7b72;">int</span> val) {
+    <span style="color: #ff7b72;">for</span> (; idx <= n; idx += idx & -idx)
+        bit[idx] += val;
+}
+
+<span style="color: #8b949e;">// Truy vấn: Tính tổng từ 1 đến idx</span>
+<span style="color: #ff7b72;">int</span> <span style="color: #d2a8ff;">query</span>(<span style="color: #ff7b72;">int</span> idx) {
+    <span style="color: #ff7b72;">int</span> sum = <span style="color: #79c0ff;">0</span>;
+    <span style="color: #ff7b72;">for</span> (; idx > <span style="color: #79c0ff;">0</span>; idx -= idx & -idx)
+        sum += bit[idx];
+    <span style="color: #ff7b72;">return</span> sum;
+}
+
+<span style="color: #8b949e;">// Tính tổng đoạn [l, r] = query(r) - query(l-1)</span></code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indent-section">
+                <h3 style="color: var(--primary-color);">III. Disjoint Set Union (DSU)</h3>
+                <p>Cấu trúc quản lý các tập hợp rời nhau, hỗ trợ 2 thao tác chính: Hợp nhất (Union) và Tìm đại diện (Find). Thường dùng trong thuật toán Kruskal hoặc tìm thành phần liên thông.</p>
+                <div class="code-box">
+                    <div class="code-header"><span>DSU_Optimized.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">int</span> parent[MAXN], sz[MAXN];
+
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">make_set</span>(<span style="color: #ff7b72;">int</span> v) {
+    parent[v] = v;
+    sz[v] = <span style="color: #79c0ff;">1</span>;
+}
+
+<span style="color: #8b949e;">// Tìm đại diện có nén đường (Path Compression)</span>
+<span style="color: #ff7b72;">int</span> <span style="color: #d2a8ff;">find_set</span>(<span style="color: #ff7b72;">int</span> v) {
+    <span style="color: #ff7b72;">return</span> v == parent[v] ? v : parent[v] = <span style="color: #d2a8ff;">find_set</span>(parent[v]);
+}
+
+<span style="color: #8b949e;">// Hợp nhất theo kích thước (Union by Size)</span>
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">union_sets</span>(<span style="color: #ff7b72;">int</span> a, <span style="color: #ff7b72;">int</span> b) {
+    a = <span style="color: #d2a8ff;">find_set</span>(a);
+    b = <span style="color: #d2a8ff;">find_set</span>(b);
+    <span style="color: #ff7b72;">if</span> (a != b) {
+        <span style="color: #ff7b72;">if</span> (sz[a] < sz[b]) <span style="color: #d2a8ff;">swap</span>(a, b);
+        parent[b] = a;
+        sz[a] += sz[b];
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; margin-top: 50px; padding-bottom: 30px; color: #475569; font-size: 0.85rem;">
+            &copy; 2026 Hệ thống học liệu Tin học &bull; CTDL
+        </footer>
+    </div>
+
+</body>
+</html>

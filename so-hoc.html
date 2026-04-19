@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên Đề Số Học & Tổ Hợp</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .indent-section {
+            padding-left: 35px;
+            border-left: 1px solid rgba(16, 185, 129, 0.25);
+            margin: 20px 0 35px 15px;
+        }
+        .math-concept {
+            font-family: 'Fira Code', monospace;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .highlight-keyword {
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+        .note-highlight {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid #3b82f6;
+            color: #93c5fd;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="bg-dark">
+    <button onclick="history.back()" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Quay lại
+    </button>
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 60px;">
+            <a href="index.html" style="color: var(--primary-color); text-decoration: none; float: left; transition: 0.3s;">
+            </a>
+            <h1 class="gradient-text" style="font-size: 3.2rem;">SỐ HỌC & TỔ HỢP</h1>
+            <p style="color: var(--primary-color); font-family: var(--font-code); letter-spacing: 2px;">
+                NUMBER THEORY & COMBINATORICS
+            </p>
+        </header>
+
+        <section class="card">
+            <h2 class="section-title">I. Số Nguyên Tố (Prime Numbers)</h2>
+            <div class="indent-section">
+                <p>Số nguyên tố là các số tự nhiên lớn hơn 1 chỉ có hai ước là 1 và chính nó. Các bài toán về số nguyên tố là nền tảng của mật mã học và lập trình thi đấu.</p>
+
+                <h3 style="color: var(--primary-color);">1. Kiểm tra số nguyên tố (Primality Test)</h3>
+                <div class="indent-section">
+                    <p>Để kiểm tra <span class="math-concept">N</span> có phải nguyên tố hay không, ta chỉ cần duyệt các ước từ 2 đến <span class="math-concept">√N</span>.</p>
+                    <p>Độ phức tạp: <span class="math-concept">O(√N)</span>.</p>
+                </div>
+
+                <h3 style="color: var(--primary-color);">2. Sàng Eratosthenes (Sieve of Eratosthenes)</h3>
+                <div class="indent-section">
+                    <p>Thuật toán dùng để liệt kê hoặc kiểm tra nhanh tất cả các số nguyên tố trong đoạn <span class="math-concept">[1, N]</span>.</p>
+                    
+                    <p>Độ phức tạp: <span class="math-concept">O(N log(log N))</span> - Cực nhanh, xử lý được <span class="math-concept">N = 10^7</span> trong ~1 giây.</p>
+                </div>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Prime_Sieve.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">const</span> <span style="color: #ff7b72;">int</span> MAXN = <span style="color: #79c0ff;">1000000</span>;
+<span style="color: #ff7b72;">bool</span> is_prime[MAXN + <span style="color: #79c0ff;">1</span>];
+
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">sieve</span>() {
+    <span style="color: #d2a8ff;">fill</span>(is_prime, is_prime + MAXN + <span style="color: #79c0ff;">1</span>, <span style="color: #79c0ff;">true</span>);
+    is_prime[<span style="color: #79c0ff;">0</span>] = is_prime[<span style="color: #79c0ff;">1</span>] = <span style="color: #79c0ff;">false</span>;
+    
+    <span style="color: #ff7b72;">for</span> (<span style="color: #ff7b72;">int</span> i = <span style="color: #79c0ff;">2</span>; i * i <= MAXN; i++) {
+        <span style="color: #ff7b72;">if</span> (is_prime[i]) {
+            <span style="color: #ff7b72;">for</span> (<span style="color: #ff7b72;">int</span> j = i * i; j <= MAXN; j += i)
+                is_prime[j] = <span style="color: #79c0ff;">false</span>;
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">II. Ước Chung & Bội Chung (GCD & LCM)</h2>
+            <div class="indent-section">
+                <p>Ước chung lớn nhất (GCD) của hai số là số lớn nhất chia hết cả hai số đó. Bội chung nhỏ nhất (LCM) là số nhỏ nhất chia hết cho cả hai.</p>
+                <div class="note-highlight">
+                    Công thức liên hệ: <span class="math-concept">GCD(a, b) * LCM(a, b) = |a * b|</span>
+                </div>
+                
+                <h3 style="color: var(--primary-color);">Thuật toán Euclid</h3>
+                <p>Dựa trên tính chất: <span class="math-concept">GCD(a, b) = GCD(b, a % b)</span>. Thuật toán kết thúc khi <span class="math-concept">b = 0</span>, lúc đó <span class="math-concept">GCD = a</span>.</p>
+
+                <div class="code-box">
+                    <div class="code-header"><span>GCD_LCM.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #8b949e;">// Hàm tính GCD đệ quy (Hoặc dùng std::gcd trong C++17)</span>
+<span style="color: #ff7b72;">long long</span> <span style="color: #d2a8ff;">gcd</span>(<span style="color: #ff7b72;">long long</span> a, <span style="color: #ff7b72;">long long</span> b) {
+    <span style="color: #ff7b72;">return</span> b == <span style="color: #79c0ff;">0</span> ? a : <span style="color: #d2a8ff;">gcd</span>(b, a % b);
+}
+
+<span style="color: #8b949e;">// Hàm tính LCM (tránh tràn số bằng cách chia trước nhân sau)</span>
+<span style="color: #ff7b72;">long long</span> <span style="color: #d2a8ff;">lcm</span>(<span style="color: #ff7b72;">long long</span> a, <span style="color: #ff7b72;">long long</span> b) {
+    <span style="color: #ff7b72;">return</span> (a / <span style="color: #d2a8ff;">gcd</span>(a, b)) * b;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">III. Phép Toán Modulo & Lũy Thừa Nhanh</h2>
+            <div class="indent-section">
+                <p>Trong lập trình thi đấu, kết quả thường yêu cầu lấy dư cho <span class="math-concept">10^9 + 7</span>. Chúng ta cần các kỹ thuật tính toán nhanh.</p>
+
+                <h3 style="color: var(--primary-color);">1. Lũy thừa nhị phân (Binary Exponentiation)</h3>
+                <div class="indent-section">
+                    <p>Tính <span class="math-concept">a^b % m</span> trong thời gian <span class="math-concept">O(log b)</span> thay vì <span class="math-concept">O(b)</span>.</p>
+                </div>
+
+                <h3 style="color: var(--primary-color);">2. Nghịch đảo Modulo (Modular Inverse)</h3>
+                <div class="indent-section">
+                    <p>Phép chia <span class="math-concept">(a / b) % m</span> được tính bằng <span class="math-concept">(a * b^-1) % m</span>. Theo định lý Fermat nhỏ, nếu <span class="math-concept">m</span> là số nguyên tố, thì <span class="math-concept">b^(m-2)</span> là nghịch đảo của <span class="math-concept">b</span> mod <span class="math-concept">m</span>.</p>
+                </div>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Binary_Pow_Mod.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">const</span> <span style="color: #ff7b72;">long long</span> MOD = <span style="color: #79c0ff;">1e9</span> + <span style="color: #79c0ff;">7</span>;
+
+<span style="color: #8b949e;">// Tính (a^b) % m</span>
+<span style="color: #ff7b72;">long long</span> <span style="color: #d2a8ff;">binPow</span>(<span style="color: #ff7b72;">long long</span> a, <span style="color: #ff7b72;">long long</span> b, <span style="color: #ff7b72;">long long</span> m) {
+    <span style="color: #ff7b72;">long long</span> res = <span style="color: #79c0ff;">1</span>;
+    a %= m;
+    <span style="color: #ff7b72;">while</span> (b > <span style="color: #79c0ff;">0</span>) {
+        <span style="color: #ff7b72;">if</span> (b % <span style="color: #79c0ff;">2</span> == <span style="color: #79c0ff;">1</span>) res = (res * a) % m;
+        a = (a * a) % m;
+        b /= <span style="color: #79c0ff;">2</span>;
+    }
+    <span style="color: #ff7b72;">return</span> res;
+}
+
+<span style="color: #8b949e;">// Tính nghịch đảo modulo của n</span>
+<span style="color: #ff7b72;">long long</span> <span style="color: #d2a8ff;">inverse</span>(<span style="color: #ff7b72;">long long</span> n) {
+    <span style="color: #ff7b72;">return</span> <span style="color: #d2a8ff;">binPow</span>(n, MOD - <span style="color: #79c0ff;">2</span>, MOD);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">IV. Đại Số Tổ Hợp (Combinatorics)</h2>
+            <div class="indent-section">
+                <p>Bài toán phổ biến: Tính số tổ hợp chập <span class="math-concept">k</span> của <span class="math-concept">n</span> phần tử: <span class="math-concept">C(n, k)</span>.</p>
+                
+                <h3 style="color: var(--primary-color);">1. Công thức truy hồi (Tam giác Pascal)</h3>
+                <p>Áp dụng cho <span class="math-concept">n, k <= 2000</span>. Công thức: <span class="math-concept">C(n, k) = C(n-1, k-1) + C(n-1, k)</span>.</p>
+
+                <h3 style="color: var(--primary-color);">2. Công thức giai thừa (Với n lớn)</h3>
+                <p>Áp dụng cho <span class="math-concept">n <= 10^6</span>. Công thức: <span class="math-concept">C(n, k) = n! / (k! * (n-k)!)</span>.</p>
+                <p>Để tính nhanh modulo, ta cần chuẩn bị trước giai thừa (Factorial) và nghịch đảo giai thừa.</p>
+
+                <div class="code-box">
+                    <div class="code-header"><span>Combinatorics_nCk.cpp</span></div>
+                    <div class="code-content">
+<pre><code><span style="color: #ff7b72;">long long</span> fact[MAXN], invFact[MAXN];
+
+<span style="color: #8b949e;">// Khởi tạo giai thừa và nghịch đảo giai thừa</span>
+<span style="color: #ff7b72;">void</span> <span style="color: #d2a8ff;">prepareCombinatorics</span>() {
+    fact[<span style="color: #79c0ff;">0</span>] = <span style="color: #79c0ff;">1</span>;
+    <span style="color: #ff7b72;">for</span> (<span style="color: #ff7b72;">int</span> i = <span style="color: #79c0ff;">1</span>; i <= MAXN; i++) 
+        fact[i] = (fact[i - <span style="color: #79c0ff;">1</span>] * i) % MOD;
+    
+    invFact[MAXN] = <span style="color: #d2a8ff;">inverse</span>(fact[MAXN]);
+    <span style="color: #ff7b72;">for</span> (<span style="color: #ff7b72;">int</span> i = MAXN - <span style="color: #79c0ff;">1</span>; i >= <span style="color: #79c0ff;">0</span>; i--) 
+        invFact[i] = (invFact[i + <span style="color: #79c0ff;">1</span>] * (i + <span style="color: #79c0ff;">1</span>)) % MOD;
+}
+
+<span style="color: #8b949e;">// Tính C(n, k) % MOD</span>
+<span style="color: #ff7b72;">long long</span> <span style="color: #d2a8ff;">nCk</span>(<span style="color: #ff7b72;">int</span> n, <span style="color: #ff7b72;">int</span> k) {
+    <span style="color: #ff7b72;">if</span> (k < <span style="color: #79c0ff;">0</span> || k > n) <span style="color: #ff7b72;">return</span> <span style="color: #79c0ff;">0</span>;
+    <span style="color: #ff7b72;">return</span> fact[n] * invFact[k] % MOD * invFact[n - k] % MOD;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; margin-top: 50px; padding-bottom: 30px; color: #475569; font-size: 0.85rem;">
+            &copy; 2026 Học Liệu Số Học & Tổ Hợp &bull; Tài liệu chuyên sâu
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học liệu chuyên môn Tin Học - THPT Chuyên Nguyễn Thiện Thành</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-background">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+    </div>
+    <div class="scroll-watcher"></div>
+    <nav id="navbar">
+        <a href="#" class="nav-link active" onclick="showPage('home')"><i class="fas fa-home"></i> Trang Chủ</a>
+        <a href="#" class="nav-link" onclick="showPage('algorithms')"><i class="fas fa-brain"></i> Thuật Toán</a>
+        <a href="#" class="nav-link" onclick="showPage('roadmap')"><i class="fas fa-project-diagram"></i> Lộ Trình</a>
+        <a href="#" class="nav-link" onclick="showPage('exams')"><i class="fas fa-trophy"></i> Đề Thi</a>
+        <a href="#" class="nav-link" onclick="showPage('solutions')"><i class="fas fa-code"></i> Lời Giải</a>
+        <a href="#" class="nav-link" onclick="showPage('resources')"><i class="fas fa-book"></i> Thư Viện</a>
+        <a href="#" class="nav-link" onclick="showPage('courses')"><i class="fas fa-graduation-cap"></i> Khóa học</a>
+        <a href="#" class="nav-link" onclick="showPage('playground')"><i class="fas fa-laptop-code"></i> Compiler</a>
+        <a href="support.html" class="nav-link"><i class="fas fa-headset"></i> Hỗ trợ</a>
+        <a href="https://web-aicntt.vercel.app/" class="nav-link"><i class="fa-solid fa-robot"></i>AI</a>
+    </nav>
+
+    <div class="container">
+    
+        <section id="home" class="page-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <span class="sub-title">THPT CHUYÊN NGUYỄN THIỆN THÀNH</span>
+                    <h1>Học liệu <span class="gradient-text">TIN HỌC</span></h1>
+                    <p class="description">Kho tàng kiến thức từ cơ bản đến nâng cao. Nơi ươm mầm đam mê lập trình và chinh phục các kỳ thi VOI, Olympic.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#" onclick="showPage('algorithms')" class="btn-glow">
+                            <i class="fas fa-code"></i> Bắt đầu học
+                        </a>
+                        <a href="#" onclick="showPage('devtools')" class="border-btn">
+                            <i class="fas fa-tools"></i> Công cụ Code
+                        </a>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Chuyên đề</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Đề thi PDF</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Hỗ trợ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <img src="Logo.png" alt="Logo web" class="hero-logo">
+                </div>
+            </div>
+                <div class="news-section" style="margin-top: 80px; padding-bottom: 40px;">
+                
+                    <h2 class="gradient-text page-title" style="text-align: center; margin-bottom: 30px; font-size: 2rem;">
+                    <i class="far fa-newspaper"></i> Tin Tức & Sự Kiện
+                    </h2>
+                
+                    <div class="glass-card hover-effect" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <div class="card-icon-wrapper icon-yellow" style="margin-right: 15px;">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h3 style="margin: 0; font-size: 1.5rem; color: var(--text-main);">Bảng Vàng Thành Tích</h3>
+                            </div>
+                        
+                            <p style="color: var(--text-sub); line-height: 1.6; margin-bottom: 0;"> 
+                                Chúc mừng các em học sinh đạt thành tích cao trong các kì thi cấp tỉnh và Quốc gia
+                            </p>
+                        </div>
+                        <div style="flex-shrink: 0;">
+                            <a href="Bang-vang.html" class="btn-glow" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 25px;">
+                                Ấn vào để xem <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card hover-effect" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <div class="card-icon-wrapper icon-yellow" style="margin-right: 15px;">
+                                    <i class="far fa-newspaper"></i>
+                                </div>
+                                <h3 style="margin: 0; font-size: 1.5rem; color: var(--text-main);">Trang web trường THPT Chuyên Nguyễn Thiện Thành</h3>
+                            </div>
+                            <p style="color: var(--text-sub); line-height: 1.6; margin-bottom: 0;">
+                               Cập nhật thông tin mới nhất về trường
+                            </p>
+                        </div>
+                        <div style="flex-shrink: 0;">
+                            <a href="https://chuyennguyenthienthanh.edu.vn/" class="btn-glow" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 25px;">
+                                Ấn vào để xem <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card hover-effect" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <div class="card-icon-wrapper icon-yellow" style="margin-right: 15px;">
+                                    <i class="far fa-newspaper"></i>
+                                </div>
+                                <h3 style="margin: 0; font-size: 1.5rem; color: var(--text-main);">Trang web Bộ Giáo dục và Đào tạo</h3>
+                            </div>
+                            <p style="color: var(--text-sub); line-height: 1.6; margin-bottom: 0;">
+                               Cập nhật thông tin mới nhất về học tập
+                            </p>
+                        </div>
+                        <div style="flex-shrink: 0;">
+                            <a href="https://moet.gov.vn/page/sitemapPortal" class="btn-glow" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 25px;">
+                                Ấn vào để xem <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </section> 
+        </section>
+
+
+        <section id="algorithms" class="page-section">
+            <h2 class="gradient-text page-title">Chuyên Đề Thuật Toán</h2>
+            <p class="page-subtitle">Nắm vững các kỹ thuật cốt lõi để chinh phục mọi kỳ thi.</p>
+            
+            <div class="grid-layout">
+                <div class="glass-card">
+                    <div class="card-icon-wrapper icon-green"><i class="fas fa-network-wired"></i></div>
+                    <h3>Quy Hoạch Động</h3>
+                    <p>Tư duy chia nhỏ bài toán. Các bài toán kinh điển: Cái túi, Xâu con chung dài nhất.</p>
+                    <a href="quy-hoach-dong.html" class="btn-small">Khám phá <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon-wrapper icon-red"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Lý Thuyết Đồ Thị</h3>
+                    <p>Dijkstra, BFS, DFS, Luồng cực đại. Giải quyết các bài toán đường đi và liên thông.</p>
+                    <a href="graph.html" class="btn-small">Khám phá <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon-wrapper icon-yellow"><i class="fas fa-cubes"></i></div>
+                    <h3>Cấu Trúc Dữ Liệu</h3>
+                    <p>Segment Tree, Fenwick Tree, Trie. Xử lý truy vấn trên mảng lớn cực nhanh.</p>
+                    <a href="CTDL.html" class="btn-small">Khám phá <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon-wrapper icon-purple"><i class="fas fa-calculator"></i></div>
+                    <h3>Số Học & Tổ Hợp</h3>
+                    <p>Sàng nguyên tố, Modulo nghịch đảo, Matrix Exponentiation.</p>
+                    <a href="so-hoc.html" class="btn-small">Khám phá <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="page-section" style="display: none;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 class="gradient-text page-title">Khóa Học & Luyện Thi</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                    Chương trình đào tạo chuyên sâu từ cơ bản đến nâng cao cho các kỳ thi Chuyên Tin và Học sinh giỏi các cấp.
+                </p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="glass-card course-card" style="display: flex; flex-direction: column;">
+                    <div class="card-icon-wrapper icon-green"><i class="fas fa-rocket"></i></div>
+                    <h3>Luyện Thi Chuyên Tin 10</h3>
+                    <div class="course-tags"><span class="tag">C++/Python</span><span class="tag">Cơ bản</span></div>
+                    <p style="flex-grow: 1;">Trang bị kiến thức nền tảng, tư duy thuật toán và kỹ năng giải đề thi vào lớp 10 Chuyên Tin.</p>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check"></i> Cú pháp lập trình chuẩn</li>
+                        <li><i class="fas fa-check"></i> 50+ Dạng bài toán cơ bản</li>
+                        <li><i class="fas fa-check"></i> Luyện đề các năm trước</li>
+                    </ul>
+                    <button class="btn-glow full-width" onclick="selectCourse('Luyện Thi Chuyên Tin 10')">
+                        Đăng ký ngay <i class="fas fa-arrow-down"></i>
+                    </button>
+                </div>
+
+                <div class="glass-card course-card" style="display: flex; flex-direction: column;">
+                    <div class="card-icon-wrapper icon-yellow"><i class="fas fa-brain"></i></div>
+                    <h3>Bồi Dưỡng HSG Lớp 9</h3>
+                    <div class="course-tags"><span class="tag">Nâng cao</span><span class="tag">Cấp Tỉnh/TP</span></div>
+                    <p style="flex-grow: 1;">Khóa học dành cho đội tuyển HSG. Tập trung vào các thuật toán nâng cao, Quy hoạch động, Lý thuyết số.</p>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check"></i> Đệ quy & Quay lui</li>
+                        <li><i class="fas fa-check"></i> Quy hoạch động cơ bản</li>
+                        <li><i class="fas fa-check"></i> Đồ thị (BFS/DFS)</li>
+                    </ul>
+                    <button class="btn-glow full-width" onclick="selectCourse('Bồi Dưỡng HSG Lớp 9')">
+                        Đăng ký ngay <i class="fas fa-arrow-down"></i>
+                    </button>
+                </div>
+
+                <div class="glass-card course-card" style="display: flex; flex-direction: column;">
+                    <div class="card-icon-wrapper icon-red"><i class="fas fa-trophy"></i></div>
+                    <h3>Khóa học Khác</h3>
+                    <div class="course-tags"><span class="tag">Mọi cấp độ</span><span class="tag">Tin học trẻ / Mất gốc</span></div>
+                    <p style="flex-grow: 1;">Phù hợp với yêu cầu cá nhân nếu bạn không thi chuyên hoặc muốn học lại từ con số 0.</p>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check"></i> Thuật toán cơ bản -> nâng cao</li>
+                        <li><i class="fas fa-check"></i> Kỹ thuật lập trình</li>
+                        <li><i class="fas fa-check"></i> Tư duy máy tính</li>
+                    </ul>
+                    <button class="btn-glow full-width" onclick="selectCourse('Khác (Tư vấn thêm)')">
+                        Đăng ký ngay <i class="fas fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="register-form-section" class="glass-card" style="margin-top: 50px; max-width: 800px; margin-left: auto; margin-right: auto; padding: 40px;">
+                 <div class="card-icon-wrapper icon-yellow"><i class="fas fa-pen-fancy"></i></div>
+                <h3 style="text-align: center; margin-bottom: 30px; color: var(--text-main); font-size: 1.5rem;">
+                    Đăng Ký Khóa học 
+                </h3>
+                
+                <form id="courseForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Họ và Tên <span style="color:red">*</span></label>
+                            <input type="text" name="name" class="tool-input" placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Số điện thoại <span style="color:red">*</span></label>
+                            <input type="tel" name="phone" class="tool-input" placeholder="09xxxxxxx" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                        <div>
+                            <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Trường / Lớp <span style="color:red">*</span></label>
+                            <input type="text" name="school" class="tool-input" placeholder="THPT Chuyên..." required>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Khóa học quan tâm</label>
+                            <select id="courseSelect" name="course" class="tool-input" style="background: var(--bg-dark); color: var(--text-main);">
+                                <option value="Luyện Thi Chuyên Tin 10">Luyện Thi Chuyên Tin 10</option>
+                                <option value="Bồi Dưỡng HSG Lớp 9">Bồi Dưỡng HSG Lớp 9</option>
+                                <option value="Khác (Tư vấn thêm)">Khác (Tư vấn thêm)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Ghi chú / Câu hỏi</label>
+                        <textarea name="note" class="tool-input tool-textarea" style="min-height: 100px;" placeholder="Em muốn hỏi thêm về lịch học..."></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn-glow" style="padding: 15px 60px; font-size: 1.1rem; border: none; cursor: pointer;">
+                            <i class="fas fa-paper-plane"></i> Gửi Đăng Ký
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="exams" class="page-section">
+            <h2 class="gradient-text page-title">Kho Lưu Trữ Đề Thi</h2>
+            <p class="page-subtitle">Cập nhật liên tục từ các trường chuyên và kỳ thi lớn.</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Năm</th>
+                            <th>Kỳ Thi / Đơn Vị</th>
+                            <th>Cấp Độ</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                         <tr>
+                            <td>2026</td>
+                            <td class="bold-text">Tổng hợp đề thi Olympic 30/4 2013 - 2024</td>
+                            <td><span class="tag tag-prov">Khu vực</span></td>
+                            <td><a href="https://drive.google.com/file/d/1qzRFdOFnlAFVsGC1S-JpZO1twRcGOcEX/view?usp=sharing" class="btn-small"><i class="fas fa-download"></i> Tải PDF</a></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>2025</td>
+                            <td class="bold-text">Duyên Hải Bắc Bộ 2025 - Khối 10</td>
+                            <td><span class="tag tag-prov">Khu vực</span></td>
+                            <td><a href="https://drive.google.com/file/d/1zO76BnlCLceGVi2HeLZwv-MDSdLzhT8L/view?usp=drive_link" class="btn-small"><i class="fas fa-download"></i> Tải PDF</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>2025</td>
+                            <td class="bold-text">Duyên Hải Bắc Bộ 2025 - Khối 11</td>
+                            <td><span class="tag tag-prov">Khu vực</span></td>
+                            <td><a href="https://drive.google.com/file/d/1EbsPdQjfbgu06ObrzEpdGtHD3ao-MzAN/view?usp=drive_link" class="btn-small"><i class="fas fa-download"></i> Tải PDF</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>2026</td>
+                            <td class="bold-text">Đề thi HSGQG 2025 - 2026 Ngày 1</td>
+                            <td><span class="tag tag-prov">Quốc gia</span></td>
+                            <td><a href="https://drive.google.com/file/d/1a8SEZhb_9LBB2ft-OA3I4vP7aYqzn57l/view?usp=sharing" class="btn-small"><i class="fas fa-download"></i> Tải PDF</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>2026</td>
+                            <td class="bold-text">Đề thi HSGQG 2025 - 2026 Ngày 2</td>
+                            <td><span class="tag tag-prov">Quốc gia</span></td>
+                            <td><a href="https://drive.google.com/file/d/1lLKaMOjm2vuA0aMyB0bI2hBtZ0MCmX93/view?usp=sharing" class="btn-small"><i class="fas fa-download"></i> Tải PDF</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section id="solutions" class="page-section">
+            <h2 class="gradient-text page-title">Thư Viện Lời Giải</h2>
+            <p class="page-subtitle">Tổng hợp lời giải chi tiết và hướng dẫn thuật toán cho các bộ đề thi.</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên Bài / Chuyên Đề</th>
+                            <th>Phân Loại</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01</td>
+                            <td class="bold-text">Hướng dẫn giải thuật Duyên Hải Bắc Bộ 2025</td>
+                            <td><span class="tag tag-prov">Hướng dẫn</span></td>
+                            <td>
+                            <a href="https://drive.google.com/file/d/1HDRjIYhLQwb3K2JyT6Azt8dQWXBOfSeY/view?usp=drive_link" class="btn-small"><i class="fas fa-external-link-alt"></i> Xem lời giải</a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>02</td>
+                            <td class="bold-text">Hướng dẫn giải Đề thi HSGQG 2025 - 2026 Ngày 1</td>
+                            <td><span class="tag tag-prov">Hướng dẫn</span></td>
+                            <td>
+                            <a href="https://drive.google.com/file/d/1OOoyTgpGJobHDiWggZM8oQalxy5RWU18/view?usp=sharing" class="btn-small"><i class="fas fa-external-link-alt"></i> Xem lời giải</a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>03</td>
+                            <td class="bold-text">Hướng dẫn giải Đề thi HSGQG 2025 - 2026 Ngày 2</td>
+                            <td><span class="tag tag-prov">Hướng dẫn</span></td>
+                            <td>
+                            <a href="https://drive.google.com/file/d/1JCopHvMF8pbXoe39HrmEoQNFxQOZr_aV/view?usp=sharing" class="btn-small"><i class="fas fa-external-link-alt"></i> Xem lời giải</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="resources" class="page-section">
+             <h2 class="gradient-text">Thư Viện Số</h2>
+             <div class="grid-layout">
+                <div class="glass-card border-left-red">
+                    <h3>Nguồn tài liệu học tập </h3>
+                    <p class="author">VNOI WIKI</p>
+                    <p>Khởi nguyên kiến thức.</p>
+                    <a href="https://wiki.vnoi.info/" class="btn-small text-red"><i></i> Nhấn để xem </a>
+                </div>
+
+                <div class="glass-card border-left-red">
+                    <h3>Trang lập trình </h3>
+                    <p class="author">VNOJ - Bài tập rèn luyện</p>
+                    <p>Nơi bắt đầu cho mọi học sinh chuyên Tin.</p>
+                    <a href="https://oj.vnoi.info/" class="btn-small text-red"><i></i>Nhấn để xem </a>
+                </div>
+
+                <div class="glass-card border-left-red">
+                    <h3>Trang lập trình </h3>
+                    <p class="author">CLUEOJ</p>
+                    <p>Trang bị thêm kỹ năng lập trình.</p>
+                    <a href="https://oj.clue.edu.vn/" class="btn-small text-red"><i></i>Nhấn để xem </a>
+                </div>
+
+                <div class="glass-card border-left-red">
+                    <h3>Tài liệu chuyên đề CTDL </h3>
+                    <p class="author">Lưu hành nội bộ</p>
+                    <p>Trang bị thêm kỹ năng lập trình.</p>
+                    <a href="https://drive.google.com/file/d/1CE0-DWCf6yW8maZdn-_NW9PskjqNjjjn/view?usp=sharing" class="btn-small text-red"><i></i>Nhấn để xem </a>
+                </div>
+                
+                <div class="glass-card border-left-red">
+                    <h3>Tài liệu chuyên đề Đồ thị (Graph) </h3>
+                    <p class="author">Lưu hành nội bộ</p>
+                    <p>Trang bị thêm kỹ năng lập trình.</p>
+                    <a href="https://drive.google.com/file/d/1MIhQGkcnQwoK4UnqxvVYZdkrNF-qx-8F/view?usp=sharing" class="btn-small text-red"><i></i>Nhấn để xem </a>
+                </div>
+
+                <div class="glass-card border-left-red">
+                    <h3>Tài liệu chuyên đề Quy hoạch động </h3>
+                    <p class="author">Lưu hành nội bộ</p>
+                    <p>Trang bị thêm kỹ năng lập trình.</p>
+                    <a href="https://drive.google.com/file/d/1k7cHD7GDmV2gSgnekNEW_gm43_16R7zW/view?usp=sharing" class="btn-small text-red"><i></i>Nhấn để xem </a>
+                </div>
+
+                <div class="glass-card border-left-red">
+                    <h3>Kênh lập trình </h3>
+                    <p class="author">TiTV - hướng dẫn lập trình</p>
+                    <p>Cựu học sinh CNTT</p>
+                    <a href="https://www.youtube.com/@TITVvn" class="btn-small text-red"><i></i>Nhấn để xem </a>
+                </div>
+             </div>
+        </section>
+
+
+        <section id="devtools" class="page-section">
+            <h2 class="gradient-text page-title">Công Cụ Hỗ Trợ Lập Trình</h2>
+            <p class="page-subtitle">Bộ công cụ tối ưu hóa tốc độ code và tư duy thuật toán.</p>
+
+            <div class="glass-card" style="margin-bottom: 30px;">
+                <div class="card-icon-wrapper icon-red"><i class="fas fa-tachometer-alt"></i></div>
+                <h3><i class="fas fa-calculator"></i> Tính độ phức tạp & Thời gian</h3>
+                <p>Nhập giới hạn N của đề bài để biết thuật toán cần dùng (Giả định Time Limit: 1s ≈ 10^8 phép).</p>
+                
+                <div class="complexity-grid">
+                    <div>
+                        <label style="color: var(--text-muted); font-size: 0.9rem;">Nhập N (Ví dụ: 1000, 10^5):</label>
+                        <input type="text" id="n-input" class="tool-input" placeholder="e.g. 100000">
+                        <button onclick="checkComplexity()" class="btn-glow" style="width: 100%; justify-content: center;">Kiểm tra ngay</button>
+                        <div id="complexity-result" class="result-box"></div>
+                    </div>
+                    
+                    <div class="table-container" style="margin-top: 0;">
+                        <table>
+                            <thead>
+                                <tr><th>Input (N)</th><th>Độ phức tạp tối đa</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>N ≤ 20</td><td>O(2^N), O(N!)</td></tr>
+                                <tr><td>N ≤ 400</td><td>O(N^3)</td></tr>
+                                <tr><td>N ≤ 5000</td><td>O(N^2)</td></tr>
+                                <tr><td>N ≤ 10^6</td><td>O(N log N) hoặc O(N)</td></tr>
+                                <tr><td>N > 10^8</td><td>O(log N) hoặc O(1)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="glass-card">
+                    <div class="card-icon-wrapper icon-green"><i class="fas fa-bolt"></i></div>
+                    <h3>C++ Template Generator</h3>
+                    <p>Tạo khung code chuẩn cho thi đấu (Competitive Programming).</p>
+                    
+                    <select id="snippet-select" class="tool-input" onchange="updateSnippet()">
+                        <option value="basic">Cơ bản (Fast I/O)</option>
+                        <option value="graph">Đồ thị (Adjacency List)</option>
+                        <option value="segment">Segment Tree Base</option>
+                    </select>
+
+                    <div class="mac-window">
+                        <div class="window-header">
+                            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                            <div class="window-title">template.cpp</div>
+                        </div>
+                        <div class="code-content">
+                            <pre><code id="snippet-code"></code></pre>
+                        </div>
+                    </div>
+                    <button onclick="copySnippet()" class="border-btn" style="width: 100%; justify-content: center;"><i class="far fa-copy"></i> Copy Code</button>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon-wrapper icon-purple"><i class="fas fa-align-left"></i></div>
+                    <h3>Format Code (Beautify)</h3>
+                    <p>Căn chỉnh lề nhanh cho code bị rối (C++).</p>
+                    <textarea id="raw-code" class="tool-input tool-textarea" placeholder="Dán code xấu vào đây..."></textarea>
+                    <button onclick="formatCode()" class="btn-glow" style="width: 100%; justify-content: center; margin-bottom: 15px;">Format Ngay</button>
+                    
+                    <div class="mac-window" style="margin-top: 0;">
+                        <div class="window-header">
+                            <div class="window-title">formatted.cpp</div>
+                        </div>
+                        <div class="code-content">
+                            <pre><code id="formatted-code">// Kết quả sẽ hiện ở đây</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <section id="roadmap" class="page-section">
+    <header class="section-header">
+       <div style="margin-top: 40px; padding: 0 200px;">
+            <h2 class="gradient-text page-title">Lộ trình chinh phục thuật toán</h2>
+            <p class="page-subtitle">Kỷ luật kiến tạo tương lai</p>
+        </div>
+    </header>
+
+        <div class="roadmap-wrapper">
+            <div class="progress-container glass-card">
+                <h3><i class="fas fa-chart-line"></i> Tiến độ hiện tại</h3>
+                <div class="progress-bar-bg">
+                    <div id="total-progress" class="progress-bar-fill" style="width: 0%">0%</div>
+                </div>
+                <p id="progress-text">Bạn đã hoàn thành 0/6 nhiệm vụ.</p>
+            </div>
+
+            <div class="roadmap-grid">
+                <div class="glass-card roadmap-item" onclick="toggleTask(this, 'task1')">
+                    <div class="checkbox-circle" id="cb-task1"></div>
+                    <div class="roadmap-content">
+                        <h4>Level 1: Nhập môn</h4>
+                        <p>Cấu trúc CT, Biến, If-Else, Vòng lặp.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card roadmap-item" onclick="toggleTask(this, 'task2')">
+                    <div class="checkbox-circle" id="cb-task2"></div>
+                    <div class="roadmap-content">
+                        <h4>Level 2: Mảng & Chuỗi</h4>
+                        <p>Mảng 1 chiều, 2 chiều, String C++.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card roadmap-item" onclick="toggleTask(this, 'task3')">
+                    <div class="checkbox-circle" id="cb-task3"></div>
+                    <div class="roadmap-content">
+                        <h4>Level 3: Hàm & Đệ quy</h4>
+                        <p>Hàm con, Tham chiếu, Quy hoạch động cơ bản.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card roadmap-item" onclick="toggleTask(this, 'task4')">
+                    <div class="checkbox-circle" id="cb-task4"></div>
+                    <div class="roadmap-content">
+                        <h4>Level 4: Cấu trúc dữ liệu</h4>
+                        <p>Vector, Set, Map, Stack, Queue.</p>
+                    </div>
+                </div>
+                <div class="glass-card roadmap-item" onclick="toggleTask(this, 'task5')">
+                    <div class="checkbox-circle" id="cb-task5"></div>
+                    <div class="roadmap-content">
+                        <h4>Level 5: Thuật toán số học</h4>
+                        <p>Sàng nguyên tố, UCLN, Lũy thừa nhanh.</p>
+                    </div>
+                </div>
+                <div class="glass-card roadmap-item" onclick="toggleTask(this, 'task6')">
+                    <div class="checkbox-circle" id="cb-task6"></div>
+                    <div class="roadmap-content">
+                        <h4>Level 6: Đồ thị cơ bản</h4>
+                        <p>DFS, BFS, Đường đi ngắn nhất.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="playground" class="page-section">
+        <header class="section-header">
+            <div style="margin-top: 40px; padding: 0 200px;">
+                <h2 class="gradient-text page-title">Code compiler</h2>
+                <p class="page-subtitle">Dựa trên nền tảng One compiler</p>
+            </div>
+        </header>
+
+        <div class="roadmap-wrapper" style="max-width: 1000px;"> <div class="mac-window" style="height: 85vh; display: flex; flex-direction: column;">
+            
+                <div class="window-header" style="background: #1e293b; padding: 10px 15px; border-bottom: 1px solid #334155;">
+                    <div class="window-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="window-title" style="color: #94a3b8; font-family: 'Fira Code', monospace; font-size: 0.9rem;">
+                        <i class="fas fa-terminal"></i> main.cpp - Online Compiler
+                    </div>
+                    <div></div> </div>
+
+                <div class="code-content" style="flex: 1; padding: 0; overflow: hidden;">
+                    <iframe 
+                        src="https://onecompiler.com/embed/cpp?theme=dark&hideNew=true&hideNewFile=true&hideFull=true" 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0" 
+                        style="border: none;">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2026 Hệ thống học liệu Tin học.</p>
+        <div class="social-icons">
+            <i class="fab fa-facebook icon-fb"></i>
+            <i class="fab fa-github icon-gh"></i>
+            <i class="fab fa-discord icon-dc"></i>
+        </div>
+    </footer>
+    <script>
+        // JS điều khiển thanh Scroll Watcher
+        const scrollWatcher = document.querySelector('.scroll-watcher');
+
+        window.addEventListener('scroll', () => {
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            // Ngăn lỗi chia cho 0 nếu trang quá ngắn
+            if (totalHeight > 0) {
+                const scrolled = (window.scrollY / totalHeight) * 100;
+                scrollWatcher.style.width = `${scrolled}%`;
+            } else {
+                scrollWatcher.style.width = '0%';
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
